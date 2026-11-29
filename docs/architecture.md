@@ -10,7 +10,7 @@ sequenceDiagram
   participant Summary as Summary Lambda
   participant Gateway as API Gateway
   participant Client as CLI / Dashboard
-  participant EventBridge as EventBridge
+  participant EventBridge as EventBridge (daily)
 
   EventBridge->>Collector: rate(1 day) trigger
   Collector->>API: GET forecast, past_days=7
@@ -24,3 +24,22 @@ sequenceDiagram
   Store-->>Summary: records
   Summary-->>Client: 200 with records
 ```
+
+## Scheduled collector flow:
+EventBridge rate(1 day) invokes the collector, which fetches all 5 cities, validates every day, writes DynamoDB and raw JSON.
+
+## S3 layout: raw raw/{city}/{date}.json; archive daily/{date}.json and summary/latest.json
+
+## Error handling
+Failed city fetch: log the city, continue with the other 4 (per-city isolation); validation faliure: reject that day, log it, never write it; missing dat: report the gap, never invent a value.
+
+## Cost note
+On-demand DynamoDB, S3 storage, Lambda free tier; actual cost is read in the AWS Console (Billing/Cost Explorer)
+
+## Security note
+No secrets, no API key exists, least-privilege IAM per Lambda, Block public access is on for S3
+
+## Decisions
+- Forecast API is used for recent days, while Archive API is used to fill backlog. Archive lags current day by ~5 days.
+- DynamoDB on-demand is used so there is no capacity planning required.
+- urllib is used only in Lambdas so there's no dependencies to package.
