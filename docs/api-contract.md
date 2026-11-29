@@ -33,3 +33,6 @@
   {"city": "london", "mean_max_c": 7.2, "mean_min_c": 3.1, "total_percip_mm": 0.6}
 ]}
 ```
+
+## Decisions
+Using 404 for an unknown city, but 400 for a bad request for date format (not YYYY-MM-DD); /summary serves the Lambda output and does not recompute the mean temperatures and total percipitation
