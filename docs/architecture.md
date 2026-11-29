@@ -28,7 +28,8 @@ sequenceDiagram
 ## Scheduled collector flow:
 EventBridge rate(1 day) invokes the collector, which fetches all 5 cities, validates every day, writes DynamoDB and raw JSON.
 
-## S3 layout: raw raw/{city}/{date}.json; archive daily/{date}.json and summary/latest.json
+## S3 layout: 
+raw raw/{city}/{date}.json; archive daily/{date}.json and summary/latest.json
 
 ## Error handling
 Failed city fetch: log the city, continue with the other 4 (per-city isolation); validation faliure: reject that day, log it, never write it; missing dat: report the gap, never invent a value.
