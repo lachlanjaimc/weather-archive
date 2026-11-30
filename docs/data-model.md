@@ -1,3 +1,4 @@
+## WeatherArchive DynamoDB table
 Partition key - `city` (String)
 Sort key - `date` (String, YYYY-MM-DD)
 Attributes - `temp_max_c`, `temp_min_c`, `precip_mm`; the 5 city keys
