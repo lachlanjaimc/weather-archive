@@ -18,7 +18,7 @@ def test_sample_file_is_valid():
   records = load_records()
   assert validate(records) == []
   counts = count_by_city(records)
-  for city in ["denver, "london", "tokyo", "sydney", "adelaide"]:
+  for city in ["denver", "london", "tokyo", "sydney", "adelaide"]:
     assert counts[city] == 7
 
 def test_max_99_fails():
