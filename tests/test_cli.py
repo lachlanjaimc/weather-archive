@@ -15,7 +15,7 @@ def run_cli(*args):
   )
 
 def test_list_cities_contains_all_5():
-  result = run_cli("list_cities")
+  result = run_cli("list-cities")
   assert result.returncode == 0
   for city in ["denver", "london", "tokyo", "sydney", "adelaide"]:
     assert city in result.stdout
