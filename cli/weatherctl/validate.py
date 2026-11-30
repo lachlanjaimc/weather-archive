@@ -51,7 +51,7 @@ def validate(records):
         errors.append(f"Duplicate detected: city {city} date {date} appears more than once!")
       seen.add(key)
 
-    if date is not None and not (isinstance(date, str) and DATE_REGEX.mate(date)):
+    if date is not None and not (isinstance(date, str) and DATE_REGEX.match(date)):
       errors.append(f"{label}: date {date!r} does not match YYYY-MM-DD")
 
     for field in ["temperature_max_c", "temperature_min_c", "precipitation_mm"]:
