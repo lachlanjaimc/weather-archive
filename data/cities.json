@@ -1,0 +1,40 @@
+{
+  "source": "Open-Meteo Forecast API, no key. Units: temperature C, precipitation mm, timezone UTC.",
+  "cities": [
+    {
+      "city": "denver",
+      "name": "Denver",
+      "country": "USA",
+      "latitude": 39.7392,
+      "longitude": -104.9903
+    },
+    {
+      "city": "london",
+      "name": "London",
+      "country": "UK",
+      "latitude": 51.5074,
+      "longitude": -0.1278
+    },
+    {
+      "city": "tokyo",
+      "name": "Tokyo",
+      "country": "Japan",
+      "latitude": 35.6762,
+      "longitude": 139.6503
+    },
+    {
+      "city": "sydney",
+      "name": "Sydney",
+      "country": "Australia",
+      "latitude": -33.8688,
+      "longitude": 151.2093
+    },
+    {
+      "city": "adelaide",
+      "name": "Adelaide",
+      "country": "Australia",
+      "latitude": -34.92866,
+      "longitude": 138.59863
+    }
+  ]
+}
