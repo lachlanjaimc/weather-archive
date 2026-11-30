@@ -9,7 +9,7 @@ DATE_REGEX = r"^\d{4}-\d{2}-\d{2}$"
 MIN_TEMP = -50
 MAX_TEMP = 60
 
-def count_by_city(records)
+def count_by_city(records):
   counts = {}
   for r in records:
     if isinstance(r, dict) and "city" in r:
