@@ -115,7 +115,7 @@ def main(argv=None):
     print("usage: python -m weatherctl validate <file>")
     return 2
   path = Path(argv[0])
-  with open(path, encoding="utf-8" as f:
+  with open(path, encoding="utf-8") as f:
     data = json.load(f)
   records = data["records"] if isinstance(data, dict) else data
   errors, _warnings = print_report(str(path), records)
