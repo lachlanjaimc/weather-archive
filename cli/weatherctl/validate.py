@@ -48,7 +48,7 @@ def validate(records):
     if city is not None and date is not None:
       key = (city, date)
       if key in seen:
-        errors.append(f"Duplicate detected: city {city} date {date} appears more than once!")
+        errors.append(f"duplicate detected: city {city} date {date} appears more than once!")
       seen.add(key)
 
     if date is not None and not (isinstance(date, str) and DATE_REGEX.match(date)):
