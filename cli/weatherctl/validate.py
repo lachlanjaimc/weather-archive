@@ -20,7 +20,7 @@ def validate(records):
   errors = []
 
   if len(records) != 35:
-    errors.append(f"count: expected 35, found {len(records}")
+    errors.append(f"count: expected 35, found {len(records)}")
 
   counts = count_by_city(records)
 
