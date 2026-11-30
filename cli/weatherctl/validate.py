@@ -5,7 +5,7 @@ from pathlib import Path
 
 CITIES = ["denver", "london", "tokyo", "sydney", "adelaide"]
 REQUIRED_FIELDS = ["city", "date", "temperature_max_c", "temperature_min_c", "precipitation_mm"]
-DATE_REGEX = r"^\d{4}-\d{2}-\d{2}$"
+DATE_REGEX = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 MIN_TEMP = -50
 MAX_TEMP = 60
 
