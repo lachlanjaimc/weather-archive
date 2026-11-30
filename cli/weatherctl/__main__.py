@@ -47,6 +47,12 @@ def main(argv=None):
   p_list = sub.add_parser("list-cities", help="List the 5 cities.")
   p_list.add_argument("--format", choices=["table", "json"], default="table",
                       help="Output format.")
+  p_list.set_defaults(func=cmd_list_cities)
+  
+  p_get = sub.add_parser("get", help="Show one city's daily records.")
+  p_get.add_argument("city", help="City key, e.g. london.")
+  p_get.add_argument("--format", choices=["table", "json"], default="table",
+                     help="Output format."
   p_get.set_defaults(func=cmd_get)
 
   args = parser.parse_args(argv)
