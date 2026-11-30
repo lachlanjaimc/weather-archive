@@ -28,3 +28,31 @@ def test_max_99_fails():
   assert errors
   assert any("range" in e for e in errors)
   
+def test_34_records_fails_on_count():
+  records = load_records()[:-1]
+  errors = validate(records)
+  assert errors
+  assert any("count" in e for e in errors)
+
+def test_duplicate_fails():
+  records = load_records()
+  records.append(copy.deepcopy(records[0]))
+  records.pop(1)
+  errors = validate(records)
+  assert errors
+  assert any("duplicate" in e for e in errors)
+
+def test_missing_field_fails():
+  records = load_records()
+  del records[0]["precipitation_mm"]
+  errors = validate(records)
+  assert errors
+  assert any("missing field" in e for e in errors)
+
+def test_string_temp_fails():
+  records = load_records()
+  records[0]["temperature_max_c"] = "20.0"
+  errors = validate(records)
+  assert errors
+  assert any("type" in e for e in errors) 
+  
