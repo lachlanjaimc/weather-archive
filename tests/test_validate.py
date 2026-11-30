@@ -22,7 +22,7 @@ def test_sample_file_is_valid():
     assert counts[city] == 7
 
 def test_max_99_fails():
-  records = load_records():
+  records = load_records()
   records[0]["temperature_max_c"] = 99.0
   errors = validate(records)
   assert errors
