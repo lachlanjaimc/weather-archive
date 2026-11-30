@@ -41,7 +41,8 @@ def cmd_get(args):
 def cmd_validate(args):
   with open(args.file, encoding="utf-8") as f:
     data = json.loads(f)
-  records = data["records"] if isinstance(data, dict) else data errors, _warnings = print_report(args.file, records)
+  records = data["records"] if isinstance(data, dict) else data 
+  errors, _warnings = print_report(args.file, records)
   if errors:
     sys.exit(2)
   p_val.add_argument("file", help="Path to the JSON file to validate.")
