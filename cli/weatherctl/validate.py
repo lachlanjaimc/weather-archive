@@ -31,6 +31,8 @@ def validate(records):
     if counts.get(city, 0) != 7:
       errors.append(f"count: city {city} has {counts.get(city, 0)} records, expected 7")
 
+  seen = set()
+  
   for i, r in enumerate(records):
     label = f"record {i}"
     if not isinstance(r, dict):
